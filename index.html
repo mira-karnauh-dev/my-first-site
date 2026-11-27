@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Веб-візитка учня 11 класу: музика, фортепіано та улюблені ресурси для навчання.">
+  <title>Моя веб-візитка · 11 клас</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f6f2;
+      --ink: #171a2b;
+      --muted: #676b7a;
+      --line: #e8e6df;
+      --violet: #7967e8;
+      --violet-dark: #5b4acb;
+      --lime: #d6f078;
+      --coral: #ff927e;
+      --white: #fff;
+      --radius: 24px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    a:focus-visible {
+      outline: 3px solid var(--violet);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+    .topbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--violet);
+      color: var(--white);
+      font-size: 1.1rem;
+    }
+    .nav { display: flex; align-items: center; gap: 30px; }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+    .nav a:hover { color: var(--violet-dark); }
+    .class-pill {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: clamp(36px, 7vw, 92px);
+      padding-block: clamp(62px, 9vw, 112px) clamp(70px, 10vw, 126px);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--violet-dark);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+      content: "";
+    }
+    h1 {
+      max-width: 650px;
+      margin: 18px 0 20px;
+      font-size: clamp(3rem, 6.6vw, 5.6rem);
+      line-height: .99;
+      letter-spacing: -.065em;
+    }
+    h1 .accent { color: var(--violet); }
+    .hero-copy {
+      max-width: 530px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1.04rem, 1.65vw, 1.2rem);
+    }
+    .hero-copy strong { color: var(--ink); font-weight: 700; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 19px;
+      border: 1px solid var(--ink);
+      border-radius: 13px;
+      background: var(--ink);
+      color: var(--white);
+      text-decoration: none;
+      font-size: .92rem;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #292d43; }
+    .button.secondary { border-color: var(--line); background: transparent; color: var(--ink); }
+    .button.secondary:hover { background: var(--white); }
+
+    .music-art {
+      position: relative;
+      min-height: 380px;
+      overflow: hidden;
+      border-radius: 30px;
+      background: #23243b;
+      box-shadow: 0 24px 60px #23243b20;
+      isolation: isolate;
+    }
+    .music-art::before {
+      position: absolute;
+      z-index: -1;
+      top: -90px;
+      right: -42px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: var(--violet);
+      content: "";
+    }
+    .music-art::after {
+      position: absolute;
+      z-index: -1;
+      bottom: 82px;
+      left: -80px;
+      width: 210px;
+      height: 210px;
+      border: 1px solid #ffffff1f;
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px #ffffff08, 0 0 0 48px #ffffff06;
+      content: "";
+    }
+    .art-label {
+      position: absolute;
+      top: 27px;
+      left: 29px;
+      color: #ffffffa8;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .staff {
+      position: absolute;
+      top: 96px;
+      right: 31px;
+      left: 31px;
+      height: 145px;
+      background: repeating-linear-gradient(to bottom, transparent 0 27px, #ffffff35 28px 29px);
+    }
+    .note {
+      position: absolute;
+      color: var(--lime);
+      font-family: Georgia, serif;
+      font-size: 5.7rem;
+      line-height: 1;
+      text-shadow: 0 8px 22px #0003;
+    }
+    .note.one { top: 25px; left: 14%; transform: rotate(-8deg); }
+    .note.two { top: 67px; left: 48%; color: var(--coral); transform: rotate(7deg); }
+    .note.three { top: 0; right: 11%; color: #fff; transform: rotate(-5deg); }
+    .art-caption {
+      position: absolute;
+      right: 31px;
+      bottom: 115px;
+      left: 31px;
+      color: white;
+    }
+    .art-caption span { display: block; color: #ffffffa8; font-size: .82rem; }
+    .art-caption strong { display: block; margin-top: 3px; font-size: 1.55rem; letter-spacing: -.03em; }
+    .keys {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      height: 80px;
+      padding-inline: 17px;
+      background: #1b1c2f;
+      gap: 3px;
+    }
+    .key {
+      position: relative;
+      flex: 1;
+      height: 68px;
+      border: 1px solid #e5e2ec;
+      border-radius: 0 0 5px 5px;
+      background: #faf9f5;
+    }
+    .key.black::after {
+      position: absolute;
+      z-index: 1;
+      top: -1px;
+      right: -9px;
+      width: 17px;
+      height: 43px;
+      border-radius: 0 0 4px 4px;
+      background: #292a3d;
+      box-shadow: 0 3px 5px #0004;
+      content: "";
+    }
+    .float-chip {
+      position: absolute;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid #ffffff34;
+      border-radius: 13px;
+      background: #ffffffed;
+      box-shadow: 0 9px 26px #12132635;
+      color: var(--ink);
+      font-size: .78rem;
+      font-weight: 750;
+    }
+    .float-chip.top { top: 67px; right: 23px; transform: rotate(4deg); }
+    .float-chip.bottom { bottom: 95px; left: 19px; transform: rotate(-4deg); }
+    .float-chip b { color: var(--violet); font-size: 1.12rem; }
+
+    .section { padding-block: 78px; border-top: 1px solid var(--line); }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+    .section-heading h2 {
+      margin: 9px 0 0;
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+    .section-heading p { max-width: 365px; margin: 0; color: var(--muted); }
+    .about-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 28px;
+      padding: clamp(25px, 5vw, 43px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+    .about-card p { max-width: 730px; margin: 0; font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.55; }
+    .about-card strong { color: var(--violet-dark); }
+    .about-icon {
+      display: grid;
+      place-items: center;
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: #f0edff;
+      font-size: 2.1rem;
+      transform: rotate(5deg);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .tag { padding: 7px 12px; border-radius: 999px; background: #f1f0ec; color: #545869; font-size: .8rem; font-weight: 700; }
+    .tag.music { background: #eeebff; color: var(--violet-dark); }
+
+    .resources { background: #f0efe9; }
+    .resource-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+      padding: 25px;
+      border: 1px solid #e5e3dc;
+      border-radius: 20px;
+      background: var(--white);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .resource-card:hover { transform: translateY(-4px); box-shadow: 0 14px 35px #23243b12; }
+    .resource-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .resource-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: #f0edff;
+      color: var(--violet-dark);
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+    .resource-card:nth-child(2) .resource-icon { background: #e8f4ea; color: #287b4a; }
+    .resource-card:nth-child(3) .resource-icon { background: #fff0e8; color: #c75c3e; }
+    .resource-index { color: #a3a5ad; font-size: .76rem; font-weight: 800; letter-spacing: .08em; }
+    .resource-card h3 { margin: 22px 0 7px; font-size: 1.25rem; letter-spacing: -.025em; }
+    .resource-card p { margin: 0 0 23px; color: var(--muted); font-size: .93rem; }
+    .resource-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      margin-top: auto;
+      color: var(--violet-dark);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 800;
+    }
+    .resource-link span { transition: transform .2s ease; }
+    .resource-link:hover span { transform: translate(3px, -3px); }
+
+    footer { padding-block: 24px 34px; color: var(--muted); font-size: .85rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid var(--line); padding-top: 22px; }
+    .footer-inner p { margin: 0; }
+    .footer-note { display: inline-flex; align-items: center; gap: 7px; }
+    .footer-note span { color: var(--violet); }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; gap: 42px; }
+      .music-art { width: min(100%, 560px); min-height: 350px; margin-inline: auto; }
+      .hero-copy { max-width: 650px; }
+      .resource-grid { grid-template-columns: 1fr 1fr; }
+      .resource-card:last-child { grid-column: 1 / -1; min-height: 220px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .topbar { height: 68px; }
+      .nav { gap: 15px; }
+      .nav a { font-size: .82rem; }
+      .class-pill { display: none; }
+      .hero { padding-top: 58px; padding-bottom: 72px; }
+      h1 { font-size: clamp(2.75rem, 14vw, 4.2rem); }
+      .music-art { min-height: 310px; border-radius: 23px; }
+      .staff { top: 84px; right: 23px; left: 23px; }
+      .art-label { top: 22px; left: 23px; }
+      .art-caption { right: 23px; bottom: 106px; left: 23px; }
+      .float-chip.top { top: 59px; right: 13px; }
+      .float-chip.bottom { bottom: 89px; left: 12px; }
+      .note { font-size: 4.8rem; }
+      .section { padding-block: 62px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 14px; }
+      .about-card { grid-template-columns: 1fr; }
+      .about-icon { width: 62px; height: 62px; font-size: 1.7rem; }
+      .resource-grid { grid-template-columns: 1fr; }
+      .resource-card, .resource-card:last-child { grid-column: auto; min-height: 230px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#home" aria-label="На початок сторінки">
+      <span class="brand-mark" aria-hidden="true">♪</span>
+      <span>МОЯ ВІЗИТКА</span>
+    </a>
+    <nav class="nav" aria-label="Головна навігація">
+      <a href="#about">Про мене</a>
+      <a href="#resources">Навчання</a>
+    </nav>
+    <span class="class-pill">Учень 11 класу</span>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">Знайомство</span>
+        <h1 id="hero-title">Мій світ —<br><span class="accent">у нотах.</span></h1>
+        <p class="hero-copy">
+          Я навчаюся в <strong>11 класі</strong>. У моєму світі багато музики —
+          люблю грати на музичних інструментах, а найбільше на фортепіано.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#about">Трохи про мене <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#resources">Мої ресурси для навчання</a>
+        </div>
+      </div>
+
+      <div class="music-art" role="img" aria-label="Ілюстрація нот на нотному стані та клавіш фортепіано">
+        <span class="art-label">Мій ритм</span>
+        <div class="staff" aria-hidden="true">
+          <span class="note one">♪</span>
+          <span class="note two">♫</span>
+          <span class="note three">♪</span>
+        </div>
+        <span class="float-chip top"><b aria-hidden="true">♫</b> музика</span>
+        <span class="float-chip bottom"><b aria-hidden="true">✳</b> натхнення щодня</span>
+        <div class="art-caption">
+          <span>Навчання, творчість і трохи мелодій</span>
+          <strong>Звучати по-своєму</strong>
+        </div>
+        <div class="keys" aria-hidden="true">
+          <span class="key black"></span><span class="key black"></span><span class="key"></span>
+          <span class="key black"></span><span class="key black"></span><span class="key black"></span>
+          <span class="key"></span><span class="key black"></span><span class="key black"></span>
+          <span class="key"></span><span class="key black"></span><span class="key black"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Кілька слів</span>
+            <h2 id="about-title">Про мене</h2>
+          </div>
+          <p>Трохи про те, що додає моїм дням звучання.</p>
+        </div>
+        <div class="about-card">
+          <div>
+            <p>
+              Музика допомагає мені відпочити й виразити себе. Я люблю
+              <strong>грати на музичних інструментах</strong>, розучувати нові мелодії
+              та проводити час за <strong>фортепіано</strong>.
+            </p>
+            <div class="tags" aria-label="Мої інтереси">
+              <span class="tag music">♪ Музика</span>
+              <span class="tag">Гра на інструментах</span>
+              <span class="tag music">Фортепіано</span>
+              <span class="tag">Навчання новому</span>
+            </div>
+          </div>
+          <div class="about-icon" aria-hidden="true">🎹</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section resources" id="resources" aria-labelledby="resources-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Корисні відкриття</span>
+            <h2 id="resources-title">Сайти для навчання</h2>
+          </div>
+          <p>Три ресурси, де можна вивчати нове у своєму темпі.</p>
+        </div>
+
+        <div class="resource-grid">
+          <article class="resource-card">
+            <div class="resource-top">
+              <span class="resource-icon" aria-hidden="true">K</span>
+              <span class="resource-index">01 / НАУКА</span>
+            </div>
+            <h3>Khan Academy</h3>
+            <p>Відеоуроки та вправи з математики, природничих наук та інших предметів.</p>
+            <a class="resource-link" href="https://www.khanacademy.org/" target="_blank" rel="noopener noreferrer">
+              Відкрити сайт <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="resource-card">
+            <div class="resource-top">
+              <span class="resource-icon" aria-hidden="true">P</span>
+              <span class="resource-index">02 / КУРСИ</span>
+            </div>
+            <h3>Prometheus</h3>
+            <p>Українська платформа онлайн-курсів для нових знань і корисних навичок.</p>
+            <a class="resource-link" href="https://prometheus.org.ua/" target="_blank" rel="noopener noreferrer">
+              Відкрити сайт <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="resource-card">
+            <div class="resource-top">
+              <span class="resource-icon" aria-hidden="true">D</span>
+              <span class="resource-index">03 / МОВИ</span>
+            </div>
+            <h3>Duolingo</h3>
+            <p>Короткі інтерактивні уроки, щоб практикувати іноземні мови щодня.</p>
+            <a class="resource-link" href="https://www.duolingo.com/" target="_blank" rel="noopener noreferrer">
+              Відкрити сайт <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-inner">
+      <p>Веб-візитка учня 11 класу</p>
+      <p class="footer-note"><span aria-hidden="true">♪</span> Навчатися. Творити. Відкривати.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
